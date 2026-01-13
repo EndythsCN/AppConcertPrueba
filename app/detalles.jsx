@@ -1,69 +1,71 @@
-import { Link, useLocalSearchParams } from 'expo-router';
-import { Text, View, StyleSheet } from 'react-native';
+import { Link, useLocalSearchParams } from "expo-router";
+import { Image, StyleSheet, Text, View } from "react-native";
 export default function Detalles() {
-  const { usuario } = useLocalSearchParams();
+  const { nombre, apellido, email, foto } = useLocalSearchParams();
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Detalles Screen</Text>
+      <Text style={styles.header}>Detalles del Usuario</Text>
       <View style={styles.card}>
-        <Text style={styles.label}>Datos</Text>
-        <Text style={styles.value}>{usuario ? usuario : "Anonimo"}</Text>
+        {foto && <Image source={{ uri: foto }} style={styles.fotoGrande} />}
+        <Text style={styles.nombre}>
+          {nombre} {apellido}
+        </Text>
+        <Text style={styles.email}>{email}</Text>
       </View>
-      <Text style={styles.text}>
-        Probandoooo a pasar dagtos
-      </Text>
-      <Link href="/" style={styles.link}>Go to Home</Link> 
+      <Link href=".." style={styles.botonVolver}>
+        Volver
+      </Link>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-container: {
+  container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#f5f5f5', // Un gris clarito
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#1a1a1a",
     padding: 20,
   },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 15,
+  header: {
+    fontSize: 20,
+    color: "#aaa",
+    marginBottom: 20,
+    textTransform: "uppercase",
+    letterSpacing: 2,
   },
   card: {
-    backgroundColor: 'white',
-    padding: 20,
-    borderRadius: 10,
-    width: '100%',
-    alignItems: 'center',
-    marginBottom: 20,
-    elevation: 3, // Sombra Android
-    shadowColor: '#000', // Sombra iOS
-    shadowOpacity: 0.1,
-    shadowOffset: { width: 0, height: 2 }
+    backgroundColor: "#fff",
+    width: "85%",
+    borderRadius: 20,
+    padding: 30,
+    alignItems: "center",
+    elevation: 10,
   },
-  label: {
-    fontSize: 14,
-    color: '#888',
+  fotoGrande: {
+    width: 150,
+    height: 150,
+    borderRadius: 75,
+    marginBottom: 20,
+    borderWidth: 4,
+    borderColor: "#007AFF",
+  },
+  nombre: {
+    fontSize: 26,
+    fontWeight: "bold",
+    color: "#333",
+    textAlign: "center",
     marginBottom: 5,
-    textTransform: 'uppercase',
   },
-  valor: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: 'purple',
-  },
-  text: {
+  email: {
     fontSize: 16,
-    textAlign: 'center',
-    marginBottom: 20,
-    color: '#666',
+    color: "#666",
+    textAlign: "center",
   },
-  link: {
-    marginTop: 20,
-    color: '#007AFF',
+  botonVolver: {
+    marginTop: 40,
+    color: "#007AFF",
     fontSize: 18,
-    fontWeight: 'bold',
-  }
-
+    fontWeight: "bold",
+  },
 });

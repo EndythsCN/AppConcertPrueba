@@ -32,9 +32,9 @@ export default function TabsLayaout() {
       <Tabs.Screen
         name="ajustes"
         options={{
-          title: 'Ajustes',
+          title: 'Lista Usuarios',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'settings' : 'settings-outline'} color={color} size={24} />
+            <Ionicons name={focused ? 'people' : 'people-circle-outline'} color={color} size={24} />
           ),
         }}
       />
