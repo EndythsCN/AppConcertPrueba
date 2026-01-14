@@ -1,4 +1,4 @@
-import { AsyncStorage } from "@react-native-async-storage/async-storage";
+import  AsyncStorage  from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -6,7 +6,8 @@ export const useStore = create(
   persist(
     (set) => ({
       favoritos: [],
-      toogleFavorito: (usuarioID) =>
+      imagenPerfil: null,
+      toggleFavorito: (usuarioID) =>
         set((state) => {
           const existe = state.favoritos.includes(usuarioID);
           return {
@@ -15,6 +16,7 @@ export const useStore = create(
               : [...state.favoritos, usuarioID],
           };
         }),
+        setImagenPerfil: (uri) => set({ imagenPerfil: uri }),
     }),
     {
       name: "user-storage",

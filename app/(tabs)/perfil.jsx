@@ -1,22 +1,37 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, Alert, TouchableOpacity } from "react-native";
 import {useStore} from "../store/useStore";
+import * as ImagePicker from 'expo-image-picker';
 
 export default function Perfil() {
-  const { favoritos } = useStore();
-  return (
-    <View style={styles.container}>
-      <Text style={styles.emoji}>❤</Text>
-      <Text style={styles.title}>Mis favoritos</Text>
+  const { favoritos, imagenPerfil, setImagenPerfil } = useStore();
 
-      <View style={styles.container}>
-        <Text style={styles.numero}>{favoritos.length}</Text>
-        <Text style={styles.etiquetas}>Usuarios Guardados</Text>
-        <Text style = {styles.subTitle}>
-        Aquí encontrarás todos los usuarios que has marcado como favoritos.
-      </Text>
-      </View>
-      
-    </View>
+  const elegirFoto = async () => {
+    const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync
+
+    if (permissionResult.granted === false) {
+      Alert.alert("Permiso denegado", "Se necesita permiso para acceder a las fotos.");
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 1,
+    })
+
+    if (!result.canceled) {
+      setImagenPerfil(result.assets[0].uri);
+    }
+  }
+  return (
+   <View style={styles.container}>
+    <Text style={styles.title}>Perfil de Usuario</Text>
+    <TouchableOpacity onPress={elegirFoto} style={styles.fotoContainer}>
+      {ImagenPerfil ? (
+        <Image source={()}
+      )}
+   </View>
   );
 }
 

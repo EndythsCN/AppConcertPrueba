@@ -18,7 +18,7 @@ export default function Ajustes() {
   const [cargando, setCargando] = useState(true);
   const [busqueda, setBusqueda] = useState("");
   const router = useRouter();
-  const { favoritos, toogleFavorito } = useStore();
+  const { favoritos, toggleFavorito } = useStore();
 
   useEffect(() => {
     obtenerUsuarios();
@@ -69,7 +69,7 @@ export default function Ajustes() {
           <Text style={styles.pais}>{item.location.country}</Text>
         </View>
         <TouchableOpacity
-          onPress={() => toogleFavorito(item.login.uuid)}
+          onPress={() => toggleFavorito(item.login.uuid)}
           style={{ padding: 10 }}
         >
           <Ionicons
